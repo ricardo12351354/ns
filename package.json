@@ -1,0 +1,38 @@
+{
+  "name": "noir",
+  "productName": "NOIR",
+  "version": "1.0.0",
+  "description": "NOIR — uma experiência de ambiente de trabalho minimalista, elegante e poderosa.",
+  "author": "NOIR",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.noir.desktop",
+    "productName": "NOIR",
+    "copyright": "NOIR",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "src/**/*", "renderer/**/*", "build/icon.png", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NOIR",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "NOIR-Setup-${version}.exe"
+    }
+  }
+}
